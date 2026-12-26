@@ -1,0 +1,16 @@
+name: BuildPC
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: Expand-Archive bomzh_pc_project.zip pc
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install
+        working-directory: pc
+      - run: npx electron-builder --win portable --publish never
+        working-directory: pc
+      - uses: actions/upload-artifact@v4
+        with: {name: exe, path: pc/dist/*.exe}
